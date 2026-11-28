@@ -52,5 +52,5 @@ The Kaggle scripts need a Kaggle API token in `~/.kaggle/`. All UP 2.0 models us
 
 - **Universal Propositions English EWT:** https://github.com/UniversalPropositions/UP_English-EWT
 - **Universal Proposition Bank 2.0** (Hindi HDTB, Tamil TTB, Chinese GSD): https://github.com/UniversalPropositions, merged with the word forms of UD 2.9. Each dataset keeps its original licence.
-- **QA evaluation set:** `src/inference/Eval.py`. It was created with the assistance of an LLM and checked by native or fluent speakers among the authors; see Section 5.2 of the paper.
+- **QA evaluation set:** `src/inference/Eval.py`.
 - **Corrected UP 2.0 test labels:** `paper_revision/annotation/gold_check_{hi,ta}.xlsx`. This is a random sample of 100 test sentences per language.
