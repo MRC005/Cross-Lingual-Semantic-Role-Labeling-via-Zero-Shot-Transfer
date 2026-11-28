@@ -1,0 +1,74 @@
+{
+ "hi:xlmr_pm": {
+  "silver": 0.4359464627151052,
+  "corrected": 0.514792899408284
+ },
+ "hi:xlmr_k100": {
+  "silver": 0.5618374558303887,
+  "corrected": 0.6175243393602226
+ },
+ "hi:xlmr_joint": {
+  "silver": 0.6864686468646864,
+  "corrected": 0.6403162055335968
+ },
+ "hi:muril_pm": {
+  "silver": 0.34375,
+  "corrected": 0.40266222961730447
+ },
+ "hi:muril_k100": {
+  "silver": 0.4326530612244898,
+  "corrected": 0.5038880248833593
+ },
+ "hi:muril_joint": {
+  "silver": 0.6666666666666666,
+  "corrected": 0.6194444444444445
+ },
+ "hi:indicbert2_pm": {
+  "silver": 0.27791563275434245,
+  "corrected": 0.3489208633093525
+ },
+ "hi:indicbert2_k100": {
+  "silver": 0.5080500894454383,
+  "corrected": 0.6179775280898876
+ },
+ "hi:indicbert2_joint": {
+  "silver": 0.707641196013289,
+  "corrected": 0.6569536423841059
+ },
+ "ta:xlmr_pm": {
+  "silver": 0.3953488372093023,
+  "corrected": 0.5060658578856152
+ },
+ "ta:xlmr_k100": {
+  "silver": 0.5045454545454545,
+  "corrected": 0.555366269165247
+ },
+ "ta:xlmr_joint": {
+  "silver": 0.5745614035087719,
+  "corrected": 0.5870646766169154
+ },
+ "ta:muril_pm": {
+  "silver": 0.3719806763285024,
+  "corrected": 0.48841354723707664
+ },
+ "ta:muril_k100": {
+  "silver": 0.37467018469656993,
+  "corrected": 0.44866920152091255
+ },
+ "ta:muril_joint": {
+  "silver": 0.5543237250554324,
+  "corrected": 0.5819397993311036
+ },
+ "ta:indicbert2_pm": {
+  "silver": 0.353887399463807,
+  "corrected": 0.4461538461538462
+ },
+ "ta:indicbert2_k100": {
+  "silver": 0.45346062052505964,
+  "corrected": 0.5512367491166078
+ },
+ "ta:indicbert2_joint": {
+  "silver": 0.5511111111111111,
+  "corrected": 0.6030150753768844
+ }
+}

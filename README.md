@@ -1,269 +1,56 @@
-# Cross-Lingual Semantic Role Labeling via Zero-Shot Transfer
+# BhashaSRL: Zero-Shot and Few-Shot Cross-Lingual Semantic Role Labeling for Hindi, Tamil and Assamese
 
-# Project Overview
+Code, evaluation data and annotations for the paper *Bridging the Annotation Gap: An Empirical Study of Zero-Shot and Few-Shot Cross-Lingual Semantic Role Labeling for Hindi, Tamil and Assamese* (Machum Roy Choudhury, Cheralathan M, Rajeshkannan Regunathan).
 
-This project investigates whether Semantic Role Labeling (SRL) trained only on English can generalize to other languages without requiring labeled data in those languages.
+BhashaSRL fine-tunes XLM-RoBERTa-base on English PropBank data (Universal Propositions English EWT). It then studies how far the model transfers to Hindi, Tamil and Assamese, with Chinese as a non-Indic control. The evaluation has two levels:
 
-The main research question was:
+1. **Argument F1 on natural text:** the Universal Proposition Bank 2.0 test sets for Hindi, Tamil and Chinese. For Hindi and Tamil there are also author-corrected test labels.
+2. **A role-targeted QA benchmark:** 1,000 cases, 200 per language for English, Hindi, Tamil, Assamese and Chinese.
 
-If we fine-tune a multilingual transformer model on English semantic role annotations, can it understand the same semantic structure in Hindi, Tamil, Assamese, or Chinese without any additional training?
+> The earlier mBERT prototype described in previous versions of this README is the `mBERT-ZS` baseline in the paper.
 
-This project demonstrates that zero-shot cross-lingual semantic transfer is possible using multilingual pretrained models.
+## Models
 
-# What is Semantic Role Labeling?
+| Name in the paper | Description | Checkpoint |
+|---|---|---|
+| mBERT-ZS | mBERT, English only, collapsed ARGM labels | [`MRC005/cross-lingual-srl`](https://huggingface.co/MRC005/cross-lingual-srl) |
+| BhashaSRL-ZS | XLM-R-base, English only (first predicate), 43 labels | [`cheralathan-m/cross-lingual-srl-v2`](https://huggingface.co/cheralathan-m/cross-lingual-srl-v2) |
+| BhashaSRL-FS | BhashaSRL-ZS + 40 Tamil/Assamese sentences, 85 labels | [`cheralathan-m/cross-lingual-srl-v3`](https://huggingface.co/cheralathan-m/cross-lingual-srl-v3) |
+| BhashaSRL-PM, -Joint, -Joint+EN, control | predicate-marked and UP 2.0-adapted models | trained by the Kaggle scripts below (`kaggle/k1`, `k2`, `k4`, `k5`) |
 
-Semantic Role Labeling identifies the roles played by words in a sentence.
+## Repository layout
 
-Example:
+| Path | Contents |
+|---|---|
+| `src/inference/Eval.py` | The 1,000-case QA evaluation set (`TEST_CASES`) |
+| `src/inference/demo_few_shot.py`, `demo_v2_roberta.py` | QA pipeline: sentence selection, SRL tagging, question-to-role mapping, fallbacks |
+| `src/inference/span_utils.py` | Offset-based span reconstruction (Section 4.4, Algorithm 1) |
+| `src/train/`, `src/preprocess/` | Training and data preparation for the English models |
+| `experiments/` | Evaluation, statistics and figure scripts; results in `experiments/results/` |
+| `kaggle/` | GPU experiments (UP 2.0, few-shot learning curve, joint training, baselines) |
+| `paper_revision/annotation/` | Gold check of UP 2.0 test labels and error-analysis sheets, with the annotation guide |
 
-Sentence:
-John kicked the ball.
+## Reproducing the results
 
-SRL Output:
-John → ARG0 (Agent)  
-kicked → V (Predicate)  
-ball → ARG1 (Object)  
+```bash
+pip install -r requirements.txt
+```
 
-This structure enables systems to answer questions such as:
-Who kicked? → John  
-What was kicked? → ball  
+| Paper | Command |
+|---|---|
+| QA results (Tables 6–11) | `python experiments/run_eval.py`, then `python experiments/analyze.py` |
+| Passage-clustered significance tests (Section 6.3) | `python experiments/cluster_tests.py` |
+| UP 2.0 argument F1 and learning curve (Tables 4–5) | `python kaggle/launch.py push`, then `python kaggle/launch.py fetch` and `python experiments/analyze_kaggle.py` |
+| Bootstrap CIs for argument F1 | `python experiments/bootstrap_up2.py` |
+| Corrected-label re-scoring (Section 6.2) | `python experiments/rescore_gold_check.py` |
+| Gold-check agreement with projected labels | `python experiments/make_annotation_sheets.py --score` |
+| Figures | `python experiments/make_figures.py` |
 
-SRL forms the foundation for semantic search, question answering, and information extraction systems.
+The Kaggle scripts need a Kaggle API token in `~/.kaggle/`. All UP 2.0 models use seeds 13, 42 and 87. The QA numbers use the seed-42 runs.
 
-# Motivation
+## Data
 
-Most NLP systems work well for English due to the availability of large annotated datasets.
-
-However, for Indian languages such as:
-- Hindi
-- Tamil
-- Assamese
-
-There is very limited annotated data available.
-
-Creating new labeled datasets manually is:
-- Expensive
-- Time-consuming
-- Not scalable
-
-Instead of creating new labeled corpora, this project explores zero-shot cross-lingual transfer using multilingual transformers.
-
-# Model Selection
-
-Model used:
-bert-base-multilingual-cased
-
-Reason for selection:
-
-1. It is pretrained on more than 100 languages.
-2. It uses a shared embedding space across languages.
-3. It supports Indian languages reasonably well.
-4. It is computationally lighter than larger models such as XLM-R large.
-
-Because the model already encodes multiple languages in a shared vector space, fine-tuning it on English allows knowledge to transfer to other languages.
-
-# Dataset Used
-
-Training dataset:
-Universal Propositions – English EWT
-
-Details:
-- Approximately 40,000 training sentences
-- BIO tagging format
-- PropBank-style semantic roles
-
-No labeled data from Hindi, Tamil, Assamese, or Chinese was used during training.
-
-This ensures that evaluation on other languages is purely zero-shot.
-
-# Development Process
-
-## Step 1: Initial Local Training Attempt
-
-Initially, training was performed on a personal laptop (MacBook Air).
-
-Problems encountered:
-- High CPU usage
-- Laptop overheating
-- Training extremely slow without GPU
-- Risk of system instability
-
-Because token classification over 40,000 sentences with a transformer model is computationally expensive, training on CPU was not practical.
-
-## Step 2: Migration to Google Colab
-
-To overcome hardware limitations, training was moved to Google Colab.
-
-Reasons for using Google Colab:
-1. Free access to GPU (Tesla T4).
-2. Faster training compared to CPU.
-3. Easy environment setup.
-4. Ability to experiment without hardware constraints.
-
-However, this introduced new challenges.
-
-# Technical Challenges Faced
-
-## 1. Silent Script Termination in Colab
-
-Problem:
-The training script terminated without errors or logs when executed as a standalone Python file.
-
-Cause:
-HuggingFace Trainer uses multiprocessing internally. Without a proper main guard, Python may silently exit in certain notebook-based environments.
-
-Solution:
-Wrapped training code inside:
-
-if __name__ == "__main__":
-    main()
-
-After adding this guard, the script executed correctly.
-
-## 2. Mixed Precision (fp16) Instability
-
-Problem:
-Training crashed when fp16=True was enabled on Tesla T4 GPU.
-
-Cause:
-Torch and CUDA compatibility issues in the Colab runtime.
-
-Solution:
-Disabled mixed precision temporarily:
-
-fp16=False
-
-This stabilized training and allowed completion of 3 epochs.
-
-## 3. Library Version Conflicts
-
-While experimenting, different combinations of:
-- torch
-- transformers
-- accelerate
-
-caused inconsistent behavior.
-
-Stable versions were installed explicitly to ensure compatibility.
-
-## 4. Colab Storage is Temporary
-
-Colab deletes files after session ends.
-
-To prevent losing the trained model:
-- The final model was uploaded to Hugging Face Hub.
-- Code was version-controlled using GitHub.
-
-This ensured reproducibility and long-term storage.
-
-## 5. Subword Token Fragmentation During Inference
-
-During initial inference tests, names such as “Rahul” appeared partially (e.g., “Ra”).
-
-Cause:
-WordPiece tokenization splits words into subword units.
-
-Solution:
-Used HuggingFace aggregation:
-
-aggregation_strategy="simple"
-
-This automatically merges subwords into full tokens.
-
-## 6. Long Paragraph Argument Confusion
-
-When testing on long paragraphs with multiple verbs, incorrect role extraction occurred.
-
-Cause:
-SRL operates per predicate. Multiple events introduce ambiguity.
-
-Solution:
-Implemented a lightweight sentence selection layer:
-- Extract keywords from question.
-- Select most relevant sentence.
-- Apply SRL only to that sentence.
-
-This improved answer accuracy for longer inputs.
-
-# Final System Workflow
-
-1. User inputs a paragraph (any language).
-2. User inputs a question (any supported language).
-3. System detects question type and maps it to semantic role.
-4. Most relevant sentence is selected.
-5. SRL model is applied.
-6. Tokens matching the semantic role are extracted.
-7. Final answer is returned.
-
-# Cross-Lingual Demonstration
-
-Paragraph:
-Rahul organized a charity football match.
-
-Questions:
-
-Hindi:
-किसने मैच आयोजित किया?
-
-Tamil:
-யார் போட்டியை ஏற்பாடு செய்தார்?
-
-Assamese:
-কোনে খেলখন আয়োজন কৰিছিল?
-
-Chinese:
-谁组织了这场比赛？
-
-All correctly return:
-Rahul
-
-This demonstrates zero-shot cross-lingual semantic understanding.
-
-# Results
-
-English F1 Score: approximately 0.25
-
-Although the score is modest, the objective of this project was demonstration of cross-lingual transfer rather than achieving state-of-the-art performance.
-
-The system successfully shows:
-- Language-independent semantic structure
-- Zero-shot transfer capability
-- Multilingual role detection
-
-# Deployment
-
-The trained model is hosted on Hugging Face:
-
-MRC005/cross-lingual-srl
-
-It can be loaded using:
-
-from transformers import pipeline
-pipeline("token-classification", model="MRC005/cross-lingual-srl")
-
-This ensures:
-- Reproducibility
-- Public access
-- Permanent storage
-
-# Limitations
-
-- Performance decreases on multi-event paragraphs.
-- ARG1 detection weaker than ARG0.
-- No predicate disambiguation.
-- Limited training epochs.
-
-# Future Improvements
-
-- Increase training epochs.
-- Experiment with XLM-RoBERTa.
-- Add predicate-aware answer extraction.
-- Evaluate formally on Hindi Universal Propositions.
-
-# Conclusion
-
-This project demonstrates that multilingual pretrained transformers enable semantic role transfer across languages without additional labeled data.
-
-By fine-tuning only on English, the model is able to extract meaningful semantic roles in Hindi, Tamil, Assamese, and Chinese.
-
-This approach provides a scalable and cost-effective solution for extending NLP systems to low-resource languages.
+- **Universal Propositions English EWT:** https://github.com/UniversalPropositions/UP_English-EWT
+- **Universal Proposition Bank 2.0** (Hindi HDTB, Tamil TTB, Chinese GSD): https://github.com/UniversalPropositions, merged with the word forms of UD 2.9. Each dataset keeps its original licence.
+- **QA evaluation set:** `src/inference/Eval.py`. It was created with the assistance of an LLM and checked by native or fluent speakers among the authors; see Section 5.2 of the paper.
+- **Corrected UP 2.0 test labels:** `paper_revision/annotation/gold_check_{hi,ta}.xlsx`. This is a random sample of 100 test sentences per language.

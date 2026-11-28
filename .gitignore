@@ -1,0 +1,9 @@
+kaggle/_upload/
+kaggle/_kernels/
+venv/
+__pycache__/
+# Kaggle outputs: keep results and logs, not checkpoints or downloaded corpora
+experiments/results/kaggle/*/pm_seed*/
+experiments/results/kaggle/*/ewt/
+experiments/results/kaggle/*/up2/
+experiments/results/kaggle/*/code/

@@ -1,0 +1,270 @@
+== Overall (95% bootstrap CI) ==
+config                                    lenient                     EM                tokenF1
+baseline_whole_sentence       0.989 [0.982,0.995]    0.000 [0.000,0.000]    0.426 [0.418,0.433]
+baseline_rules_only           0.598 [0.569,0.629]    0.351 [0.323,0.380]    0.453 [0.424,0.482]
+v2model_v2pipe                0.592 [0.561,0.620]    0.429 [0.398,0.459]    0.497 [0.469,0.526]
+v2model_v2pipe_norules        0.496 [0.466,0.526]    0.354 [0.325,0.383]    0.409 [0.380,0.437]
+v2model_v3pipe                0.704 [0.675,0.732]    0.463 [0.432,0.494]    0.542 [0.514,0.571]
+v3model_v2pipe                0.791 [0.765,0.816]    0.628 [0.596,0.657]    0.699 [0.670,0.724]
+v3model_v3pipe_norules        0.776 [0.750,0.801]    0.612 [0.581,0.642]    0.682 [0.654,0.707]
+v3model_v3pipe                0.853 [0.831,0.874]    0.649 [0.617,0.678]    0.729 [0.701,0.754]
+v2model_v3pipe_norules        0.502 [0.471,0.533]    0.347 [0.317,0.376]    0.409 [0.380,0.438]
+v2model_offsets_norules       0.601 [0.571,0.631]    0.480 [0.448,0.510]    0.550 [0.521,0.579]
+v2model_offsets               0.805 [0.779,0.829]    0.596 [0.564,0.626]    0.683 [0.656,0.710]
+v3model_offsets_norules       0.793 [0.768,0.818]    0.633 [0.603,0.663]    0.717 [0.691,0.742]
+v3model_offsets               0.873 [0.853,0.893]    0.669 [0.638,0.697]    0.763 [0.739,0.787]
+
+== By language: lenient ==
+config                         EN     HI     TA     AS     ZH
+baseline_whole_sentence     1.000  0.995  0.955  1.000  0.995
+baseline_rules_only         0.860  0.425  0.605  0.585  0.515
+v2model_v2pipe              0.480  0.610  0.625  0.460  0.785
+v2model_v2pipe_norules      0.415  0.520  0.500  0.270  0.775
+v2model_v3pipe              0.520  0.735  0.850  0.610  0.805
+v3model_v2pipe              0.895  0.780  0.805  0.650  0.825
+v3model_v3pipe_norules      0.875  0.785  0.790  0.615  0.815
+v3model_v3pipe              0.940  0.850  0.870  0.775  0.830
+v2model_v3pipe_norules      0.445  0.555  0.500  0.245  0.765
+v2model_offsets_norules     0.880  0.585  0.515  0.260  0.765
+v2model_offsets             0.955  0.765  0.865  0.635  0.805
+v3model_offsets_norules     0.890  0.835  0.810  0.615  0.815
+v3model_offsets             0.955  0.900  0.900  0.780  0.830
+
+== By language: em ==
+config                         EN     HI     TA     AS     ZH
+baseline_whole_sentence     0.000  0.000  0.000  0.000  0.000
+baseline_rules_only         0.730  0.395  0.300  0.295  0.035
+v2model_v2pipe              0.400  0.490  0.465  0.230  0.560
+v2model_v2pipe_norules      0.365  0.415  0.350  0.080  0.560
+v2model_v3pipe              0.425  0.575  0.490  0.260  0.565
+v3model_v2pipe              0.815  0.655  0.690  0.360  0.620
+v3model_v3pipe_norules      0.785  0.645  0.675  0.340  0.615
+v3model_v3pipe              0.835  0.695  0.715  0.385  0.615
+v2model_v3pipe_norules      0.365  0.415  0.350  0.060  0.545
+v2model_offsets_norules     0.790  0.455  0.445  0.170  0.540
+v2model_offsets             0.850  0.615  0.585  0.370  0.560
+v3model_offsets_norules     0.795  0.675  0.710  0.375  0.610
+v3model_offsets             0.845  0.725  0.750  0.415  0.610
+
+== By language: f1 ==
+config                         EN     HI     TA     AS     ZH
+baseline_whole_sentence     0.345  0.399  0.461  0.447  0.475
+baseline_rules_only         0.826  0.414  0.337  0.325  0.362
+v2model_v2pipe              0.449  0.537  0.502  0.263  0.735
+v2model_v2pipe_norules      0.397  0.453  0.380  0.087  0.730
+v2model_v3pipe              0.492  0.644  0.533  0.293  0.747
+v3model_v2pipe              0.864  0.721  0.748  0.386  0.775
+v3model_v3pipe_norules      0.838  0.715  0.733  0.356  0.768
+v3model_v3pipe              0.905  0.774  0.777  0.414  0.776
+v2model_v3pipe_norules      0.416  0.472  0.380  0.063  0.714
+v2model_offsets_norules     0.847  0.527  0.489  0.177  0.712
+v2model_offsets             0.923  0.700  0.642  0.407  0.745
+v3model_offsets_norules     0.854  0.770  0.777  0.419  0.766
+v3model_offsets             0.920  0.829  0.820  0.472  0.774
+
+== Language x role: v2model_v2pipe / lenient ==
+role          EN     HI     TA     AS     ZH    all
+ARG0       0.520  0.980  0.980  0.940  1.000  0.884
+ARG1       0.556  0.733  0.800  0.378  0.956  0.684
+ARG2       0.680  0.480  0.240  0.120  0.480  0.400
+ARGM-LOC   0.350  0.350  0.200  0.400  0.650  0.390
+ARGM-TMP   0.700  0.500  0.650  0.500  0.700  0.610
+ARGM-MNR   0.000  0.550  0.850  0.300  0.950  0.530
+ARGM-CAU   0.700  0.000  0.000  0.000  0.600  0.260
+ARGM-PRP   0.000  0.000  0.000  0.100  0.000  0.020
+
+== Language x role: v2model_v2pipe / em ==
+role          EN     HI     TA     AS     ZH    all
+ARG0       0.520  0.920  0.840  0.620  0.760  0.732
+ARG1       0.556  0.733  0.689  0.222  0.889  0.618
+ARG2       0.640  0.400  0.040  0.000  0.480  0.312
+ARGM-LOC   0.300  0.250  0.050  0.000  0.400  0.200
+ARGM-TMP   0.250  0.200  0.150  0.150  0.450  0.240
+ARGM-MNR   0.000  0.000  0.750  0.100  0.000  0.170
+ARGM-CAU   0.200  0.000  0.000  0.000  0.500  0.140
+ARGM-PRP   0.000  0.000  0.000  0.000  0.000  0.000
+
+== Language x role: v3model_v3pipe / lenient ==
+role          EN     HI     TA     AS     ZH    all
+ARG0       1.000  1.000  1.000  0.920  1.000  0.984
+ARG1       0.911  0.867  0.822  0.867  0.956  0.884
+ARG2       0.960  0.960  0.920  0.760  0.520  0.824
+ARGM-LOC   0.900  1.000  0.950  0.900  1.000  0.950
+ARGM-TMP   0.950  0.650  0.800  0.650  0.900  0.790
+ARGM-MNR   1.000  0.650  0.950  0.950  0.950  0.900
+ARGM-CAU   0.800  0.700  0.500  0.100  0.100  0.440
+ARGM-PRP   0.800  0.400  0.500  0.000  0.200  0.380
+
+== Language x role: v3model_v3pipe / em ==
+role          EN     HI     TA     AS     ZH    all
+ARG0       1.000  1.000  0.920  0.760  0.920  0.920
+ARG1       0.911  0.822  0.800  0.422  0.933  0.778
+ARG2       0.920  0.920  0.880  0.000  0.520  0.648
+ARGM-LOC   0.850  0.850  0.600  0.000  0.500  0.560
+ARGM-TMP   0.500  0.250  0.150  0.250  0.550  0.340
+ARGM-MNR   1.000  0.050  0.950  0.750  0.050  0.560
+ARGM-CAU   0.600  0.600  0.000  0.000  0.000  0.240
+ARGM-PRP   0.000  0.000  0.500  0.000  0.000  0.100
+
+== Language x role: v2model_offsets / lenient ==
+role          EN     HI     TA     AS     ZH    all
+ARG0       1.000  1.000  0.980  0.960  1.000  0.988
+ARG1       0.911  0.733  0.800  0.422  0.956  0.764
+ARG2       0.960  0.480  0.960  0.520  0.520  0.688
+ARGM-LOC   0.950  0.850  1.000  1.000  0.850  0.930
+ARGM-TMP   0.950  0.550  0.850  0.600  0.850  0.760
+ARGM-MNR   1.000  0.650  0.850  0.750  0.950  0.840
+ARGM-CAU   1.000  0.800  0.500  0.000  0.000  0.460
+ARGM-PRP   0.800  0.900  0.500  0.000  0.200  0.480
+
+== Language x role: v2model_offsets / em ==
+role          EN     HI     TA     AS     ZH    all
+ARG0       1.000  1.000  0.940  0.860  0.760  0.912
+ARG1       0.911  0.733  0.778  0.244  0.911  0.716
+ARG2       0.920  0.480  0.240  0.000  0.480  0.424
+ARGM-LOC   0.900  0.750  0.150  0.000  0.600  0.480
+ARGM-TMP   0.500  0.200  0.200  0.250  0.450  0.320
+ARGM-MNR   1.000  0.100  0.850  0.750  0.000  0.540
+ARGM-CAU   0.700  0.700  0.000  0.000  0.000  0.280
+ARGM-PRP   0.100  0.000  0.500  0.000  0.000  0.120
+
+== Language x role: v3model_offsets / lenient ==
+role          EN     HI     TA     AS     ZH    all
+ARG0       1.000  1.000  1.000  0.960  1.000  0.992
+ARG1       0.911  0.867  0.822  0.778  0.956  0.867
+ARG2       0.960  0.960  1.000  0.840  0.520  0.856
+ARGM-LOC   0.950  0.950  1.000  0.850  1.000  0.950
+ARGM-TMP   0.950  0.750  0.950  0.700  0.900  0.850
+ARGM-MNR   1.000  0.850  0.950  0.950  0.950  0.940
+ARGM-CAU   1.000  0.700  0.500  0.200  0.100  0.500
+ARGM-PRP   0.800  0.900  0.500  0.000  0.200  0.480
+
+== Language x role: v3model_offsets / em ==
+role          EN     HI     TA     AS     ZH    all
+ARG0       1.000  1.000  0.940  0.860  0.920  0.944
+ARG1       0.911  0.844  0.800  0.422  0.933  0.782
+ARG2       0.920  0.960  1.000  0.000  0.520  0.680
+ARGM-LOC   0.900  0.800  0.600  0.000  0.500  0.560
+ARGM-TMP   0.500  0.300  0.300  0.250  0.500  0.370
+ARGM-MNR   1.000  0.150  0.950  0.800  0.050  0.590
+ARGM-CAU   0.700  0.600  0.000  0.000  0.000  0.260
+ARGM-PRP   0.000  0.200  0.500  0.000  0.000  0.140
+
+== Answer source (model / rule / none) by language ==
+v2model_v2pipe     EN: model=175 rule= 25  acc_model=0.474  acc_rule=0.520
+v2model_v2pipe     HI: model=111 rule= 89  acc_model=0.937  acc_rule=0.202
+v2model_v2pipe     TA: model=104 rule= 96  acc_model=0.962  acc_rule=0.260
+v2model_v2pipe     AS: model= 70 rule=130  acc_model=0.771  acc_rule=0.292
+v2model_v2pipe     ZH: model=175 rule= 25  acc_model=0.886  acc_rule=0.080
+v2model_v2pipe     ALL: model=635 rule=365  acc_model=0.781  acc_rule=0.263
+v3model_v3pipe     EN: model=183 rule= 17  acc_model=0.956  acc_rule=0.765
+v3model_v3pipe     HI: model=173 rule= 26  acc_model=0.908  acc_rule=0.500
+v3model_v3pipe     TA: model=165 rule= 35  acc_model=0.958  acc_rule=0.457
+v3model_v3pipe     AS: model=154 rule= 46  acc_model=0.799  acc_rule=0.696
+v3model_v3pipe     ZH: model=183 rule= 17  acc_model=0.891  acc_rule=0.176
+v3model_v3pipe     ALL: model=858 rule=141  acc_model=0.904  acc_rule=0.546
+v2model_offsets    EN: model=181 rule= 19  acc_model=0.972  acc_rule=0.789
+v2model_offsets    HI: model=119 rule= 80  acc_model=0.983  acc_rule=0.450
+v2model_offsets    TA: model=104 rule= 96  acc_model=0.990  acc_rule=0.729
+v2model_offsets    AS: model= 77 rule=123  acc_model=0.675  acc_rule=0.610
+v2model_offsets    ZH: model=176 rule= 24  acc_model=0.869  acc_rule=0.333
+v2model_offsets    ALL: model=657 rule=342  acc_model=0.915  acc_rule=0.596
+v3model_offsets    EN: model=183 rule= 17  acc_model=0.973  acc_rule=0.765
+v3model_offsets    HI: model=173 rule= 26  acc_model=0.965  acc_rule=0.500
+v3model_offsets    TA: model=163 rule= 37  acc_model=0.994  acc_rule=0.486
+v3model_offsets    AS: model=146 rule= 54  acc_model=0.842  acc_rule=0.611
+v3model_offsets    ZH: model=183 rule= 17  acc_model=0.891  acc_rule=0.176
+v3model_offsets    ALL: model=848 rule=151  acc_model=0.935  acc_rule=0.530
+
+== McNemar (exact), paired on 1000 cases ==
+v2model_v2pipe           -> v3model_v3pipe           [lenient] only-b-right=284 only-a-right= 23 p=2.22e-58
+v2model_v2pipe           -> v3model_v3pipe           [em     ] only-b-right=235 only-a-right= 15 p=5.48e-52
+    EN: +92 / -0  p=4.04e-28
+    HI: +53 / -5  p=3.50e-11
+    TA: +53 / -4  p=5.91e-12
+    AS: +69 / -6  p=1.16e-14
+    ZH: +17 / -8  p=1.08e-01
+v2model_v2pipe           -> v3model_v2pipe           [lenient] only-b-right=221 only-a-right= 22 p=1.60e-42
+v2model_v2pipe           -> v3model_v2pipe           [em     ] only-b-right=212 only-a-right= 13 p=1.69e-47
+    EN: +83 / -0  p=2.07e-25
+    HI: +39 / -5  p=1.41e-07
+    TA: +41 / -5  p=4.41e-08
+    AS: +46 / -8  p=1.38e-07
+    ZH: +12 / -4  p=7.68e-02
+v2model_v3pipe           -> v3model_v3pipe           [lenient] only-b-right=175 only-a-right= 26 p=2.55e-28
+v2model_v3pipe           -> v3model_v3pipe           [em     ] only-b-right=203 only-a-right= 17 p=1.28e-41
+    EN: +84 / -0  p=1.03e-25
+    HI: +33 / -10  p=6.06e-04
+    TA: +10 / -6  p=4.54e-01
+    AS: +41 / -8  p=1.96e-06
+    ZH: +7 / -2  p=1.80e-01
+v2model_v2pipe           -> v2model_v3pipe           [lenient] only-b-right=124 only-a-right= 12 p=1.29e-24
+v2model_v2pipe           -> v2model_v3pipe           [em     ] only-b-right= 43 only-a-right=  9 p=2.04e-06
+    EN: +8 / -0  p=7.81e-03
+    HI: +25 / -0  p=5.96e-08
+    TA: +45 / -0  p=5.68e-14
+    AS: +35 / -5  p=1.38e-06
+    ZH: +11 / -7  p=4.81e-01
+baseline_rules_only      -> v2model_v2pipe           [lenient] only-b-right=222 only-a-right=228 p=8.14e-01
+baseline_rules_only      -> v2model_v2pipe           [em     ] only-b-right=230 only-a-right=152 p=7.74e-05
+    EN: +11 / -87  p=8.07e-16
+    HI: +59 / -22  p=4.77e-05
+    TA: +52 / -48  p=7.64e-01
+    AS: +23 / -48  p=4.07e-03
+    ZH: +77 / -23  p=5.51e-08
+baseline_rules_only      -> v3model_v3pipe           [lenient] only-b-right=288 only-a-right= 33 p=5.74e-52
+baseline_rules_only      -> v3model_v3pipe           [em     ] only-b-right=325 only-a-right= 27 p=4.48e-66
+    EN: +19 / -3  p=8.55e-04
+    HI: +90 / -5  p=3.09e-21
+    TA: +57 / -4  p=4.85e-13
+    AS: +47 / -9  p=2.57e-07
+    ZH: +75 / -12  p=2.71e-12
+v3model_v3pipe_norules   -> v3model_v3pipe           [lenient] only-b-right= 77 only-a-right=  0 p=1.32e-23
+v3model_v3pipe_norules   -> v3model_v3pipe           [em     ] only-b-right= 37 only-a-right=  0 p=1.46e-11
+    EN: +13 / -0  p=2.44e-04
+    HI: +13 / -0  p=2.44e-04
+    TA: +16 / -0  p=3.05e-05
+    AS: +32 / -0  p=4.66e-10
+    ZH: +3 / -0  p=2.50e-01
+v2model_v3pipe           -> v2model_offsets          [lenient] only-b-right=104 only-a-right=  3 p=2.52e-27
+v2model_v3pipe           -> v2model_offsets          [em     ] only-b-right=134 only-a-right=  1 p=6.24e-39
+    EN: +87 / -0  p=1.29e-26
+    HI: +6 / -0  p=3.12e-02
+    TA: +3 / -0  p=2.50e-01
+    AS: +8 / -3  p=2.27e-01
+    ZH: +0 / -0  p=1.00e+00
+baseline_rules_only      -> v2model_v3pipe           [lenient] only-b-right=226 only-a-right=120 p=1.28e-08
+baseline_rules_only      -> v2model_v3pipe           [em     ] only-b-right=227 only-a-right=115 p=1.40e-09
+    EN: +12 / -80  p=1.72e-13
+    HI: +66 / -4  p=1.65e-15
+    TA: +52 / -3  p=1.54e-12
+    AS: +22 / -17  p=5.22e-01
+    ZH: +74 / -16  p=4.39e-10
+v3model_v3pipe           -> v3model_offsets          [lenient] only-b-right= 28 only-a-right=  8 p=1.19e-03
+v3model_v3pipe           -> v3model_offsets          [em     ] only-b-right= 22 only-a-right=  2 p=3.59e-05
+    EN: +3 / -0  p=2.50e-01
+    HI: +11 / -1  p=6.35e-03
+    TA: +6 / -0  p=3.12e-02
+    AS: +8 / -7  p=1.00e+00
+    ZH: +0 / -0  p=1.00e+00
+baseline_rules_only      -> v2model_offsets          [lenient] only-b-right=237 only-a-right= 30 p=4.18e-41
+baseline_rules_only      -> v2model_offsets          [em     ] only-b-right=259 only-a-right= 14 p=1.45e-59
+    EN: +19 / -0  p=3.81e-06
+    HI: +71 / -3  p=7.16e-18
+    TA: +53 / -1  p=6.11e-15
+    AS: +20 / -10  p=9.87e-02
+    ZH: +74 / -16  p=4.39e-10
+v2model_offsets          -> v3model_offsets          [lenient] only-b-right= 80 only-a-right= 12 p=1.72e-13
+v2model_offsets          -> v3model_offsets          [em     ] only-b-right= 86 only-a-right= 13 p=2.29e-14
+    EN: +0 / -0  p=1.00e+00
+    HI: +31 / -4  p=3.47e-06
+    TA: +9 / -2  p=6.54e-02
+    AS: +33 / -4  p=1.08e-06
+    ZH: +7 / -2  p=1.80e-01
+v2model_offsets_norules  -> v3model_offsets_norules  [lenient] only-b-right=202 only-a-right= 10 p=1.30e-47
+v2model_offsets_norules  -> v3model_offsets_norules  [em     ] only-b-right=157 only-a-right=  4 p=1.89e-41
+    EN: +2 / -0  p=5.00e-01
+    HI: +51 / -1  p=2.35e-14
+    TA: +63 / -4  p=1.11e-14
+    AS: +74 / -3  p=1.01e-18
+    ZH: +12 / -2  p=1.29e-02

@@ -1,0 +1,13 @@
+baseline_whole_sentence      lenient=0.989 em=0.000 f1=0.426 src={'copy': 1000}
+baseline_rules_only          lenient=0.598 em=0.351 f1=0.453 src={'rule': 1000}
+v2model_v2pipe               lenient=0.592 em=0.429 f1=0.497 src={'model': 635, 'rule': 365}
+v3model_v2pipe               lenient=0.791 em=0.628 f1=0.699 src={'model': 821, 'rule': 179}
+v2model_v3pipe               lenient=0.704 em=0.463 f1=0.542 src={'model': 662, 'rule': 337, 'none': 1}
+v3model_v3pipe               lenient=0.853 em=0.649 f1=0.729 src={'model': 858, 'rule': 141, 'none': 1}
+v2model_v2pipe_norules       lenient=0.496 em=0.354 f1=0.409 src={'model': 635, 'none': 365}
+v3model_v3pipe_norules       lenient=0.776 em=0.612 f1=0.682 src={'model': 858, 'none': 142}
+v1model_offsets_norules      lenient=0.381 em=0.342 f1=0.370 src={'model': 434, 'none': 566}
+v2model_offsets              lenient=0.805 em=0.596 f1=0.683 src={'model': 657, 'rule': 342, 'none': 1}
+v3model_offsets              lenient=0.873 em=0.669 f1=0.763 src={'model': 848, 'rule': 151, 'none': 1}
+v2model_offsets_norules      lenient=0.601 em=0.480 f1=0.550 src={'model': 657, 'none': 343}
+v3model_offsets_norules      lenient=0.793 em=0.633 f1=0.717 src={'model': 848, 'none': 152}

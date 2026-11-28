@@ -1,0 +1,57 @@
+== Argument F1 without V / with V (models without predicate marker) ==
+model      single_predicate first_predicate up2_hi_single  up2_hi_first up2_ta_single  up2_ta_first up2_zh_single  up2_zh_first
+v2         0.834/0.868 0.847/0.886 0.285/0.337 0.322/0.373 0.220/0.215 0.237/0.238 0.183/0.213 0.198/0.220
+v3         0.825/0.862 0.840/0.882 0.326/0.370 0.349/0.396 0.234/0.259 0.254/0.288 0.207/0.259 0.236/0.281
+control    0.830/0.864 0.846/0.885 0.290/0.343 0.327/0.378 0.216/0.212 0.223/0.225 0.163/0.205 0.182/0.218
+  n per set (v2): {'single_predicate': 939, 'first_predicate': 2077, 'up2_hi_single': 851, 'up2_hi_first': 1526, 'up2_ta_single': 64, 'up2_ta_first': 101, 'up2_zh_single': 258, 'up2_zh_first': 424}
+
+== Predicate-marker models: argument F1 without V (mean ± sd over seeds) ==
+  ewt_all_predicates   0.854 ± 0.001   (with V 0.903)   n=5338  seeds=3
+  up2_hi_all           0.487 ± 0.011   (with V 0.660)   n=2432  seeds=3
+  up2_ta_all           0.400 ± 0.005   (with V 0.627)   n=148  seeds=3
+  up2_zh_all           0.253 ± 0.009   (with V 0.610)   n=653  seeds=3
+  up2_hi_single        0.462 ± 0.008   (with V 0.638)   n=851  seeds=3
+  up2_ta_single        0.409 ± 0.023   (with V 0.610)   n=64  seeds=3
+  up2_zh_single        0.250 ± 0.010   (with V 0.590)   n=258  seeds=3
+  predicate found by v2 in QA sentences: {'13': [0.891, 0.891], '42': [0.891, 0.891], '87': [0.891, 0.891]}
+
+== QA (lenient / EM / F1) ==
+  baseline_rules_only          0.598 [0.569,0.629] / 0.351 / 0.453   EN:0.860/0.730 HI:0.425/0.395 TA:0.605/0.300 AS:0.585/0.295 ZH:0.515/0.035
+  v2model_offsets              0.805 [0.779,0.829] / 0.596 / 0.683   EN:0.955/0.850 HI:0.765/0.615 TA:0.865/0.585 AS:0.635/0.370 ZH:0.805/0.560
+  v3model_offsets              0.873 [0.853,0.893] / 0.669 / 0.763   EN:0.955/0.845 HI:0.900/0.725 TA:0.900/0.750 AS:0.780/0.415 ZH:0.830/0.610
+  control_offsets              0.803 [0.776,0.828] / 0.596 / 0.684   EN:0.955/0.845 HI:0.760/0.615 TA:0.860/0.580 AS:0.640/0.375 ZH:0.800/0.565
+  control_offsets_norules      0.599 [0.569,0.629] / 0.480 / 0.552   EN:0.885/0.790 HI:0.585/0.460 TA:0.500/0.430 AS:0.265/0.175 ZH:0.760/0.545
+  baseline_translate_test      0.531 [0.501,0.563] / 0.383 / 0.463   EN:0.955/0.850 HI:0.450/0.335 TA:0.455/0.290 AS:0.360/0.090 ZH:0.435/0.350
+  baseline_llm                 0.904 [0.886,0.922] / 0.398 / 0.718   EN:1.000/0.165 HI:0.960/0.310 TA:0.830/0.500 AS:0.740/0.270 ZH:0.990/0.745
+  pm_seed13_offsets            0.810 [0.785,0.835] / 0.587 / 0.682   EN:0.955/0.845 HI:0.805/0.645 TA:0.825/0.560 AS:0.660/0.380 ZH:0.805/0.505
+  pm_seed13_offsets_norules    0.613 [0.585,0.643] / 0.486 / 0.561   EN:0.875/0.780 HI:0.655/0.515 TA:0.500/0.440 AS:0.265/0.195 ZH:0.770/0.500
+  pm_seed42_offsets            0.816 [0.792,0.840] / 0.620 / 0.708   EN:0.955/0.850 HI:0.795/0.645 TA:0.865/0.675 AS:0.655/0.390 ZH:0.810/0.540
+  pm_seed42_offsets_norules    0.628 [0.598,0.658] / 0.517 / 0.583   EN:0.870/0.780 HI:0.630/0.500 TA:0.620/0.565 AS:0.275/0.215 ZH:0.745/0.525
+  pm_seed87_offsets            0.810 [0.786,0.834] / 0.597 / 0.692   EN:0.950/0.840 HI:0.790/0.635 TA:0.855/0.650 AS:0.645/0.365 ZH:0.810/0.495
+  pm_seed87_offsets_norules    0.638 [0.609,0.667] / 0.502 / 0.580   EN:0.870/0.775 HI:0.630/0.495 TA:0.630/0.565 AS:0.280/0.185 ZH:0.780/0.490
+  pm mean over 3 seeds (offsets): lenient 0.812 ± 0.003, EM 0.601
+      EN: 0.953 ± 0.003
+      HI: 0.797 ± 0.008
+      TA: 0.848 ± 0.021
+      AS: 0.653 ± 0.008
+      ZH: 0.808 ± 0.003
+  pm mean over 3 seeds (offsets_norules): lenient 0.626 ± 0.013, EM 0.502
+      EN: 0.872 ± 0.003
+      HI: 0.638 ± 0.014
+      TA: 0.583 ± 0.072
+      AS: 0.273 ± 0.008
+      ZH: 0.765 ± 0.018
+
+== McNemar: control vs released models (lenient) ==
+  v2model_offsets -> control: +3/-5 p=7.27e-01
+     EN: +0/-0 p=1.00e+00
+     HI: +1/-2 p=1.00e+00
+     TA: +0/-1 p=1.00e+00
+     AS: +2/-1 p=1.00e+00
+     ZH: +0/-1 p=1.00e+00
+  v3model_offsets -> control: +13/-83 p=1.20e-13
+     EN: +0/-0 p=1.00e+00
+     HI: +4/-32 p=1.94e-06
+     TA: +2/-10 p=3.86e-02
+     AS: +5/-33 p=4.26e-06
+     ZH: +2/-8 p=1.09e-01
