@@ -1,6 +1,6 @@
 # BhashaSRL: Zero-Shot and Few-Shot Cross-Lingual Semantic Role Labeling for Hindi, Tamil and Assamese
 
-Code, evaluation data and annotations for the paper *Bridging the Annotation Gap: An Empirical Study of Zero-Shot and Few-Shot Cross-Lingual Semantic Role Labeling for Hindi, Tamil and Assamese* (Machum Roy Choudhury, Cheralathan M, Rajeshkannan Regunathan).
+Code, evaluation data and annotations for the paper *English supervision with minimal target-language data transfers semantic role labeling to Hindi and Tamil and role-targeted question answering to Assamese* (Machum Roy Choudhury, Cheralathan M, Rajeshkannan Regunathan).
 
 BhashaSRL fine-tunes XLM-RoBERTa-base on English PropBank data (Universal Propositions English EWT). It then studies how far the model transfers to Hindi, Tamil and Assamese, with Chinese as a non-Indic control. The evaluation has two levels:
 
@@ -24,7 +24,7 @@ BhashaSRL fine-tunes XLM-RoBERTa-base on English PropBank data (Universal Propos
 |---|---|
 | `src/inference/Eval.py` | The 1,000-case QA evaluation set (`TEST_CASES`) |
 | `src/inference/demo_few_shot.py`, `demo_v2_roberta.py` | QA pipeline: sentence selection, SRL tagging, question-to-role mapping, fallbacks |
-| `src/inference/span_utils.py` | Offset-based span reconstruction (Section 4.4, Algorithm 1) |
+| `src/inference/span_utils.py` | Offset-based span reconstruction (the span-reconstruction algorithm in the paper) |
 | `src/train/`, `src/preprocess/` | Training and data preparation for the English models |
 | `experiments/` | Evaluation, statistics and figure scripts; results in `experiments/results/` |
 | `kaggle/` | GPU experiments (UP 2.0, few-shot learning curve, joint training, baselines) |
@@ -38,11 +38,11 @@ pip install -r requirements.txt
 
 | Paper | Command |
 |---|---|
-| QA results (Tables 6–11) | `python experiments/run_eval.py`, then `python experiments/analyze.py` |
-| Passage-clustered significance tests (Section 6.3) | `python experiments/cluster_tests.py` |
-| UP 2.0 argument F1 and learning curve (Tables 4–5) | `python kaggle/launch.py push`, then `python kaggle/launch.py fetch` and `python experiments/analyze_kaggle.py` |
+| QA benchmark results (overall, per-language, per-role and ablation tables) | `python experiments/run_eval.py`, then `python experiments/analyze.py` |
+| Passage-clustered significance tests (QA comparisons) | `python experiments/cluster_tests.py` |
+| UP 2.0 argument F1 and learning curve (zero-shot and learning-curve tables) | `python kaggle/launch.py push`, then `python kaggle/launch.py fetch` and `python experiments/analyze_kaggle.py` |
 | Bootstrap CIs for argument F1 | `python experiments/bootstrap_up2.py` |
-| Corrected-label re-scoring (Section 6.2) | `python experiments/rescore_gold_check.py` |
+| Corrected-label re-scoring (manually corrected Hindi and Tamil labels) | `python experiments/rescore_gold_check.py` |
 | Gold-check agreement with projected labels | `python experiments/make_annotation_sheets.py --score` |
 | Figures | `python experiments/make_figures.py` |
 
